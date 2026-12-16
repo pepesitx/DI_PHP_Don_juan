@@ -1,0 +1,10 @@
+tarjeta{
+    width: 100px;
+    background-color: blue;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.tarjeta p {
+    font-size: 16px;
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Tragaperras 777 — Gran Casino</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Lienzo de partículas para celebraciones de premio -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper">
+        <!-- Encabezado general -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="brand-badge">EJ3</span>
+                <span class="brand-name">Gran Casino Clásico</span>
+            </div>
+            <div class="top-actions">
+                <button id="btn-sound" class="icon-btn" type="button" aria-pressed="true" title="Activar o silenciar sonido (Tecla M)">
+                    <span class="icon-btn__symbol" aria-hidden="true">🔊</span>
+                    <span class="icon-btn__label">Sonido</span>
+                </button>
+                <button id="btn-turbo" class="icon-btn" type="button" aria-pressed="false" title="Activar modo giro rápido">
+                    <span class="icon-btn__symbol" aria-hidden="true">⚡</span>
+                    <span class="icon-btn__label">Turbo</span>
+                </button>
+                <button id="btn-reset" class="icon-btn" type="button" title="Reiniciar saldo y estadísticas">
+                    <span class="icon-btn__symbol" aria-hidden="true">↺</span>
+                    <span class="icon-btn__label">Reiniciar</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="casino-layout">
+            <!-- Gabinete principal de la máquina tragaperras -->
+            <section class="machine-stage" aria-label="Máquina tragaperras">
+                <div id="cabinet" class="cabinet">
+                    <!-- Marquesina iluminada superior -->
+                    <div class="marquee" aria-hidden="true">
+                        <div class="marquee-bulbs marquee-bulbs--top" data-bulbs="12"></div>
+                        <div class="marquee-inner">
+                            <span class="marquee-crown">★ ★ ★</span>
+                            <h1 class="marquee-title">TRAGAPERRAS <span>777</span></h1>
+                            <div class="jackpot-banner">
+                                <span class="jackpot-label">BOTE PROGRESIVO</span>
+                                <span id="jackpot-value" class="jackpot-amount">500</span>
+                                <span class="jackpot-unit">CR</span>
+                            </div>
+                        </div>
+                        <div class="marquee-bulbs marquee-bulbs--bottom" data-bulbs="12"></div>
+                    </div>
+
+                    <!-- Pantalla digital de marcadores -->
+                    <div class="hud-panel">
+                        <div class="hud-card">
+                            <span class="hud-label">SALDO</span>
+                            <output id="balance-display" class="hud-value hud-value--gold">100</output>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">APUESTA</span>
+                            <output id="bet-display" class="hud-value hud-value--cyan">5</output>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">PREMIO</span>
+                            <output id="win-display" class="hud-value hud-value--green">0</output>
+                        </div>
+                    </div>
+
+                    <!-- Ventana de rodillos -->
+                    <div class="reels-bezel">
+                        <div class="payline-marker payline-marker--left" aria-hidden="true">▶</div>
+                        <div class="payline-marker payline-marker--right" aria-hidden="true">◀</div>
+                        <div id="payline-beam" class="payline-beam" aria-hidden="true"></div>
+
+                        <div class="reels-grid" role="region" aria-label="Rodillos de la tragaperras">
+                            <div class="reel" id="reel-0" data-reel="0">
+                                <div class="reel-strip"></div>
+                            </div>
+                            <div class="reel" id="reel-1" data-reel="1">
+                                <div class="reel-strip"></div>
+                            </div>
+                            <div class="reel" id="reel-2" data-reel="2">
+                                <div class="reel-strip"></div>
+                            </div>
+                        </div>
+
+                        <!-- Reflejo de cristal y sombras cilíndricas -->
+                        <div class="reels-glass" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Mensaje de estado en vivo -->
+                    <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+                        ¡Pulsa GIRAR, tira de la palanca o usa la barra ESPACIADORA!
+                    </div>
+
+                    <!-- Panel de botones de control -->
+                    <div class="controls-panel">
+                        <div class="bet-controls" role="group" aria-label="Control de apuesta">
+                            <button id="btn-bet-down" class="ctrl-btn ctrl-btn--secondary" type="button" title="Reducir apuesta (Flecha abajo)">−</button>
+                            <button id="btn-bet-up" class="ctrl-btn ctrl-btn--secondary" type="button" title="Aumentar apuesta (Flecha arriba)">+</button>
+                            <button id="btn-bet-max" class="ctrl-btn ctrl-btn--amber" type="button" title="Seleccionar apuesta máxima">MÁX</button>
+                        </div>
+
+                        <button id="btn-spin" class="spin-btn" type="button">
+                            <span class="spin-btn__text">GIRAR</span>
+                            <span class="spin-btn__sub">ESPACIO</span>
+                        </button>
+
+                        <div class="aux-controls">
+                            <button id="btn-auto" class="ctrl-btn ctrl-btn--auto" type="button" aria-pressed="false" title="Activar tiradas automáticas">
+                                AUTO
+                            </button>
+                            <button id="btn-refill" class="ctrl-btn ctrl-btn--refill" type="button" title="Añadir 100 créditos gratis">
+                                +100 CR
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ranura decorativa de monedas -->
+                    <div class="coin-tray" aria-hidden="true">
+                        <div class="coin-tray__slot"></div>
+                    </div>
+                </div>
+
+                <!-- Palanca lateral mecánica interactiva -->
+                <button id="lever-btn" class="lever-assembly" type="button" aria-label="Tirar de la palanca para girar">
+                    <span class="lever-mount" aria-hidden="true"></span>
+                    <span class="lever-arm" aria-hidden="true">
+                        <span class="lever-shaft"></span>
+                        <span class="lever-knob"></span>
+                    </span>
+                </button>
+            </section>
+
+            <!-- Panel lateral: Tabla de premios, estadísticas e historial -->
+            <aside class="info-column" aria-label="Información y tabla de premios">
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <h2>Tabla de Premios</h2>
+                        <span class="panel-chip">Línea central</span>
+                    </div>
+                    <ul id="paytable-list" class="paytable-list">
+                        <!-- Generado dinámicamente por main.js con los iconos SVG -->
+                    </ul>
+                    <div class="pair-rules">
+                        <h3>Premios por pareja (×2)</h3>
+                        <div class="pair-rules__grid">
+                            <span><strong>2× Siete:</strong> ×5</span>
+                            <span><strong>2× Diamante / Campana:</strong> ×3</span>
+                            <span><strong>2× Cerezas:</strong> ×2</span>
+                            <span><strong>2× Otra fruta:</strong> ×1</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <h2>Estadísticas</h2>
+                        <span id="streak-badge" class="panel-chip panel-chip--subtle">0 tiradas</span>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Victorias</span>
+                            <strong id="stat-wins" class="stat-value">0</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Mayor premio</span>
+                            <strong id="stat-best" class="stat-value">0 CR</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Racha actual</span>
+                            <strong id="stat-streak" class="stat-value">0</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel-card panel-card--history">
+                    <div class="panel-header">
+                        <h2>Últimas tiradas</h2>
+                    </div>
+                    <ul id="history-list" class="history-list">
+                        <li class="history-empty">Aún no has realizado ninguna tirada.</li>
+                    </ul>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

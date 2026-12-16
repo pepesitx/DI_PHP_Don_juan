@@ -1,0 +1,196 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --st-bg: #000000;
+    --st-fill: #050000;
+    --st-stroke: #f21b22;
+    --st-stroke-hot: #ff3b24;
+    --st-glow-inner: rgba(255, 38, 26, 0.92);
+    --st-glow-mid: rgba(229, 9, 20, 0.8);
+    --st-glow-outer: rgba(175, 0, 12, 0.55);
+    --st-glow-far: rgba(115, 0, 8, 0.35);
+
+    --st-size: clamp(1.8rem, 10.5vw, 8.5rem);
+    /* Con paint-order: stroke fill solo se ve la mitad exterior del trazo;
+       usar una variable fija basada en --st-size garantiza el mismo grosor
+       en S, R, TRANGE, THINGS y las barras horizontales. */
+    --st-stroke-w: calc(var(--st-size) * 0.036);
+    --st-bar-border: calc(var(--st-size) * 0.018);
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background-color: var(--st-bg);
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse 54% 38% at 50% 50%,
+            rgba(175, 10, 18, 0.22) 0%,
+            rgba(75, 3, 8, 0.11) 44%,
+            #000000 78%
+        ),
+        #000000;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    width: 100%;
+}
+
+/* =========================================================
+   LOGO PRINCIPAL — GRID DE 3 COLUMNAS:
+   Col 1: S / barra inferior izquierda
+   Col 2: TRANGE / THINGS
+   Col 3: R / barra inferior derecha
+   ========================================================= */
+.st-logo {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto auto;
+    align-items: start;
+    justify-items: center;
+    font-family: "Times New Roman", Times, serif;
+    font-size: var(--st-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    user-select: none;
+    transform: scaleY(1.08);
+    animation: st-neon-pulse 4.5s ease-in-out infinite;
+}
+
+/* =========================================================
+   LETRAS — TIMES NEW ROMAN HUECAS CON CONTORNO ROJO NEÓN
+   ========================================================= */
+.st-letter,
+.st-word {
+    display: block;
+    line-height: 0.78;
+    color: var(--st-fill);
+    -webkit-text-stroke: var(--st-stroke-w) var(--st-stroke);
+    paint-order: stroke fill;
+    text-shadow:
+        0 0 calc(var(--st-size) * 0.016) var(--st-stroke-hot),
+        0 0 calc(var(--st-size) * 0.055) var(--st-glow-inner),
+        0 0 calc(var(--st-size) * 0.14) var(--st-glow-mid),
+        0 0 calc(var(--st-size) * 0.28) var(--st-glow-outer),
+        0 0 calc(var(--st-size) * 0.48) var(--st-glow-far);
+}
+
+/* =========================================================
+   BARRAS HORIZONTALES HUECAS CON BRILLO ROJO
+   ========================================================= */
+.st-bar {
+    height: 0.092em;
+    background-color: var(--st-fill);
+    border: var(--st-bar-border) solid var(--st-stroke);
+    border-radius: 0.008em;
+    box-shadow:
+        0 0 calc(var(--st-size) * 0.025) var(--st-stroke-hot),
+        0 0 calc(var(--st-size) * 0.075) var(--st-glow-inner),
+        0 0 calc(var(--st-size) * 0.17) var(--st-glow-mid),
+        0 0 calc(var(--st-size) * 0.34) var(--st-glow-outer),
+        inset 0 0 calc(var(--st-size) * 0.035) rgba(255, 48, 30, 0.75);
+}
+
+.st-bar--top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: calc(100% - 0.02em);
+    justify-self: end;
+    margin-bottom: 0.072em;
+}
+
+/* =========================================================
+   FILA SUPERIOR: S - TRANGE - R
+   S y R son más grandes, con su borde superior al mismo nivel
+   que TRANGE, descendiendo a ambos lados de THINGS
+   ========================================================= */
+.st-letter--s {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    font-size: 1.32em;
+    line-height: 0.78;
+    margin-top: -0.002em;
+    margin-right: -0.015em;
+    z-index: 2;
+}
+
+.st-word--middle {
+    grid-column: 2;
+    grid-row: 2;
+    letter-spacing: -0.04em;
+    padding-right: 0.04em;
+    z-index: 2;
+}
+
+.st-letter--r {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    font-size: 1.32em;
+    line-height: 0.78;
+    margin-top: -0.002em;
+    margin-left: -0.015em;
+    z-index: 2;
+}
+
+/* =========================================================
+   FILA INFERIOR: BARRA IZQ - THINGS - BARRA DER
+   ========================================================= */
+.st-word--things {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 1em;
+    letter-spacing: -0.015em;
+    padding-right: 0.015em;
+    margin-top: 0.045em;
+    z-index: 2;
+}
+
+.st-bar--bottom-left {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: stretch;
+    align-self: start;
+    margin-top: 0.315em;
+    margin-left: 0.02em;
+    margin-right: 0.02em;
+}
+
+.st-bar--bottom-right {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: stretch;
+    align-self: start;
+    margin-top: 0.315em;
+    margin-left: 0.03em;
+    margin-right: 0;
+}
+
+@keyframes st-neon-pulse {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 8px rgba(229, 9, 20, 0.35)) brightness(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 16px rgba(255, 38, 26, 0.55)) brightness(1.07);
+    }
+}
